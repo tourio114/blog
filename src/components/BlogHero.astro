@@ -1,0 +1,114 @@
+---
+import { url } from "../utils/url-utils";
+---
+
+<section class="blog-hero" aria-labelledby="blog-heading" data-pagefind-ignore>
+    <div class="light-field" aria-hidden="true"></div>
+    <div class="hero-content">
+        <p class="identity"><span></span> TOURIO114</p>
+        <h1 id="blog-heading">把想法<span>写下来。</span></h1>
+        <p class="intro">记录技术实践、日常发现，以及值得回头看的想法。</p>
+        <div class="hero-links">
+            <a class="primary-link" href="#latest-posts">阅读文章</a>
+            <a href={url("/about/")}>关于我</a>
+        </div>
+    </div>
+</section>
+
+<style>
+    .blog-hero {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: end;
+        overflow: hidden;
+        min-height: clamp(26rem, 65svh, 42rem);
+        padding: clamp(1.5rem, 5vw, 4.5rem);
+        border: 1px solid #2b303a;
+        background: #080a10;
+        color: #f4f6fb;
+    }
+
+    .light-field {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background:
+            linear-gradient(90deg, #080a10 3%, #080a10e0 26%, transparent 86%),
+            linear-gradient(0deg, #080a10 1%, transparent 68%),
+            radial-gradient(ellipse at 74% 63%, #264c9e 0%, #101b39 28%, transparent 61%);
+    }
+
+    .light-field::before {
+        position: absolute;
+        inset: -60% -50%;
+        content: "";
+        transform: rotate(-32deg);
+        background: linear-gradient(transparent 47.5%, #5686fa20 48.7%, #829cff66 49.75%, #d2e7ff 50%, #83b3ff66 50.25%, transparent 53%);
+        mask-image: radial-gradient(ellipse at center, black 8%, transparent 59%);
+    }
+
+    .light-field::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+        background-image: linear-gradient(#aabfff0e 1px, transparent 1px), linear-gradient(90deg, #aabfff0e 1px, transparent 1px);
+        background-size: 3rem 3rem;
+        mask-image: radial-gradient(ellipse at 77% 50%, black, transparent 70%);
+    }
+
+    .identity {
+        display: flex;
+        align-items: center;
+        gap: .7rem;
+        margin-bottom: 1.35rem;
+        color: #b9caff;
+        font: 500 .8rem/1.4 ui-monospace, monospace;
+        letter-spacing: .16em;
+    }
+
+    .identity span {
+        width: 1.4rem;
+        height: 1px;
+        background: currentColor;
+    }
+
+    h1 {
+        font-size: clamp(3rem, 7.8vw, 6.5rem);
+        font-weight: 300;
+        letter-spacing: -.065em;
+        line-height: 1.06;
+    }
+
+    h1 span { display: block; }
+
+    .intro {
+        margin-top: 1.25rem;
+        max-width: 25rem;
+        color: #c1c9da;
+        line-height: 1.75;
+    }
+
+    .hero-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .7rem;
+        margin-top: 1.55rem;
+    }
+
+    .hero-links a {
+        padding: .62rem 1rem;
+        border: 1px solid #ffffff50;
+        font-size: .9rem;
+        transition: background-color .2s ease;
+    }
+
+    .hero-links a:hover { background: #ffffff20; }
+    .hero-links .primary-link { background: #edf2ff; color: #101a30; }
+    .hero-links .primary-link:hover { background: #b9caff; }
+    .hero-links a:focus-visible { outline: 2px solid #b9caff; outline-offset: 3px; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hero-links a { transition: none; }
+    }
+</style>
